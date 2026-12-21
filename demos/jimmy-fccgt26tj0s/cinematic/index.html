@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whosjimmy mock: Cinematic dark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--panel:#161618;--ink:#ecebe8;--dim:#a3a3a6;--steel:#c9ccd1;--red:#e0261e;--line:#2a2a2e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:1.02;margin:0}
+.band{padding-block:clamp(40px,6vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.mock{background:#26262a;color:#cfcfd2;font-size:13px;text-align:center;padding:6px 16px}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,11,12,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+.logo{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:26px;text-decoration:none;white-space:nowrap}
+.logo b{color:var(--red)}
+nav ul{display:flex;gap:4px 20px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+nav ul a{text-decoration:none;color:var(--dim);font-size:15px;padding:8px 0;display:inline-block}
+nav ul a:hover,nav ul a.on{color:var(--ink)}
+nav ul a.on{box-shadow:inset 0 -2px var(--red)}
+nav .sub{background:var(--red);color:#fff;padding:9px 16px;border-radius:2px;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:2px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--steel)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn:focus-visible,nav a:focus-visible,.chips button:focus-visible,.row a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.kick{color:var(--red);font-weight:600;font-size:15px;margin-bottom:10px}
+h2{font-size:clamp(34px,4.6vw,54px);text-transform:uppercase}
+.lead{font-size:18px;color:#d4d4d4;max-width:38em}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+/* hero: newest episode */
+.hero{background:radial-gradient(ellipse at 70% 40%,#2a1412,var(--bg) 65%);padding-top:clamp(32px,5vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(46px,6.6vw,92px);text-transform:uppercase}
+.hero h1 span{display:block;font-size:.42em;color:var(--steel);margin-bottom:8px;letter-spacing:.02em}
+.hero p{font-size:clamp(17px,1.5vw,19px);color:#d6d6d6;margin:18px 0 26px;max-width:32em}
+.player{position:relative;display:block;aspect-ratio:16/9;background:#000;box-shadow:0 40px 80px rgba(0,0,0,.7);outline:1px solid var(--line)}
+.player img{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(224,38,30,.25)}
+.play::after{content:"";border-left:24px solid #fff;border-block:15px solid transparent;margin-left:7px}
+.pcap{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--dim);padding-top:12px}
+.pcap b{color:var(--ink);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);margin-top:clamp(36px,5vw,64px)}
+.facts div{padding:22px max(2vw,12px);border-right:1px solid var(--line)}
+.facts div:last-child{border:0}
+.facts b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:clamp(30px,3.6vw,46px);line-height:1;color:var(--steel)}
+.facts span{color:var(--dim);font-size:14px}
+/* rows */
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(180px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.row a{scroll-snap-align:start;text-decoration:none;position:relative}
+.sh{aspect-ratio:9/16;overflow:hidden;background:var(--panel)}
+.sh img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.row a:hover img{transform:scale(1.04)}
+.sh span{position:absolute;inset:auto 0 0;padding:34px 10px 10px;font-size:14px;line-height:1.3;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.92))}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer}
+.eps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.eps a{text-decoration:none}
+.eps img{aspect-ratio:16/9;object-fit:cover;width:100%;outline:1px solid var(--line)}
+.eps b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:22px;color:var(--red);margin-top:10px}
+.eps span{font-size:15px;line-height:1.35;font-weight:500}
+.patreon{background:var(--panel);border-block:1px solid var(--line)}
+.patreon .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center}
+.tiers{display:grid;gap:12px}
+.tier{border:1px solid var(--line);padding:18px 20px;background:var(--bg)}
+.tier h3{font-size:26px;text-transform:uppercase}
+.tier p{margin:4px 0 0;color:var(--dim)}
+.tier.on{border-color:var(--red)}
+.history .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:start}
+.history img.me{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(.5)}
+.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:22px 0 24px}
+.wall a{aspect-ratio:2/3;overflow:hidden;background:var(--panel)}
+.wall img{width:100%;height:100%;object-fit:cover;filter:grayscale(.5);transition:filter .3s}
+.wall a:hover img{filter:none}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* sub-pages */
+.ph h1{font-size:clamp(46px,7vw,96px);text-transform:uppercase}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 18px}
+.chips button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 18px;background:transparent;color:var(--dim);border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px 16px}
+.vgrid a{text-decoration:none}
+.vgrid .th{aspect-ratio:16/9;overflow:hidden;background:#000;position:relative}
+.vgrid .th img{width:100%;height:100%;object-fit:cover}
+.vgrid .th.s img{object-fit:contain}
+.vgrid .th i{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.8);font:600 12px Inter,sans-serif;padding:2px 6px;font-style:normal}
+.vgrid b{display:block;font-weight:600;margin-top:10px;line-height:1.35}
+.vgrid small{color:var(--dim);font-size:13px}
+.roll{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.roll li{display:grid;grid-template-columns:56px 80px minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.roll img{width:56px;aspect-ratio:2/3;object-fit:cover}
+.roll .y{font-family:"Big Shoulders Display",sans-serif;font-size:22px;color:var(--steel)}
+.roll .n{font-size:17px;font-weight:600}
+.roll .r{color:var(--dim);font-size:15px}
+.roll a{text-decoration:none}
+.count{color:var(--dim);font-size:14px;margin-bottom:10px}
+.bio-g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.bio-g img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.bio-g p{font-size:17px;max-width:40em}
+.shop-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.shop-g article img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.shop-g h3{margin:12px 0 4px;font-size:24px}
+.shop-g p{margin:0 0 6px}
+.shop-g small{opacity:.75}
+.bts{margin-top:18px}
+@media(max-width:800px){.bio-g{grid-template-columns:minmax(0,1fr)}.bio-g img{max-width:340px}}
+[hidden]{display:none!important}
+@media(max-width:900px){.hero .wrap,.patreon .wrap,.history .wrap{grid-template-columns:minmax(0,1fr)}.eps{grid-template-columns:repeat(2,minmax(0,1fr))}.wall{grid-template-columns:repeat(3,minmax(0,1fr))}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}.history img.me{max-width:340px}}
+@media(max-width:640px){nav ul li:not(:last-child){display:none}.roll li{grid-template-columns:44px minmax(0,1fr)}.roll img{width:44px;grid-row:span 3}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="mock">Design mock: cinematic dark direction for whosjimmy.com. Not the live site. <a href="../" style="color:inherit">See all three directions</a></div>
+<nav><div class="wrap">
+  <a class="logo" href="#home">JIMMY <b>CLAWS</b></a>
+  <ul>
+    <li><a href="#home" data-v="home">Home</a></li>
+    <li><a href="#videos" data-v="videos">Videos</a></li>
+    <li><a href="#patreon">Patreon</a></li>
+    <li><a href="#film" data-v="film">Film &amp; TV</a></li>
+    <li><a href="#bio" data-v="bio">Bio</a></li>
+    <li><a href="#shop" data-v="shop">Shop</a></li>
+    <li><a class="sub" id="sub" href="#">Subscribe</a></li>
+  </ul>
+</div></nav>
+
+<main id="home" data-view="home">
+  <section class="band hero"><div class="wrap">
+    <div>
+      <h1><span>Jimmy's Lampegoid</span>Movie magic, explained</h1>
+      <p>James “Jimmy Claws” Gawley spent 35 years building effects for films like <i>X-Men</i>, <i>I, Robot</i> and <i>Frankenstein</i>. Now he's showing how it's done, from the workbench, on YouTube.</p>
+      <div class="btns"><a class="btn red" id="watchNew" href="#">▶ Watch the newest episode</a><a class="btn" href="#videos">All videos</a></div>
+    </div>
+    <div>
+      <a class="player" id="ep" href="#"><img src="../assets/v/LTlnHUKRVL8.jpg" alt="Episode 21 thumbnail: Pushing the limits"><span class="play"></span></a>
+      <div class="pcap"><span><b>EP21: I pushed this relay to its limits!</b></span><span>Basics of electricity</span></div>
+    </div>
+  </div>
+  <div class="wrap facts">
+    <div><b>Free</b><span>Electricity lessons on YouTube</span></div>
+    <div><b>Shorts</b><span>Stories from the sets</span></div>
+    <div><b>Patreon</b><span>Full videos and build lessons</span></div>
+    <div><b id="nCred">48</b><span>Film and TV credits behind it all</span></div>
+  </div></section>
+
+  <section class="band" style="padding-top:clamp(24px,3vw,40px)"><div class="wrap">
+    <div class="head"><div><div class="kick">Shorts</div><h2>Stories from the set</h2></div><div class="arrows"><button type="button" id="prev" aria-label="Previous">‹</button><button type="button" id="next" aria-label="Next">›</button></div></div>
+    <div class="row" id="shorts"></div>
+  </div></section>
+
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <div class="head"><div><div class="kick">Free series</div><h2>The basics of electricity</h2></div><a class="btn" href="#videos">Every episode</a></div>
+    <p class="lead" style="margin:-8px 0 22px">Safe, low-voltage lessons that build step by step. For creature builders, off-grid folks and anyone who fixes cars, bikes or boats.</p>
+    <div class="eps" id="eps"></div>
+  </div></section>
+
+  <section class="band patreon" id="patreon"><div class="wrap">
+    <div>
+      <div class="kick">Go deeper</div>
+      <h2>The full conversations are on Patreon</h2>
+      <p class="lead">Members get the full-length videos and the “how to build it” lessons on animatronic mechanisms: pneumatics, servos, cable controls and eye mechanisms.</p>
+      <a class="btn red" id="pat" href="#">Join on Patreon</a>
+    </div>
+    <div class="tiers">
+      <div class="tier"><h3>YouTube</h3><p>Free lessons, set stories and Shorts.</p></div>
+      <div class="tier on"><h3>Patreon</h3><p>Full videos and member build lessons.</p></div>
+    </div>
+  </div></section>
+
+  <section class="band history"><div class="wrap">
+    <img class="me" src="../assets/s/xmen2-shop.jpg" alt="Jimmy on the X-Men 2 set with a cast member wearing his claws" style="object-position:35% 30%">
+    <div>
+      <div class="kick">Where it all comes from</div>
+      <h2>35 years on film sets</h2>
+      <p class="lead">From a rigged head appliance for <i>JFK</i> in 1991 to more than 2,000 Wolverine claws for <i>X-Men</i> and six months on del Toro's <i>Frankenstein</i>. Every story in the videos comes from a credit below.</p>
+      <div class="wall" id="wall"></div>
+      <div class="btns"><a class="btn" href="#film">All <span class="nAll">48</span> credits</a><a class="btn" href="#bio">Read the bio</a></div>
+    </div>
+  </div></section>
+</main>
+
+<main id="videos" data-view="videos" hidden>
+  <section class="band ph"><div class="wrap">
+    <div class="kick">Jimmy's Lampegoid</div>
+    <h1>Videos</h1>
+    <p class="lead">New videos show up here as soon as they go live on YouTube.</p>
+    <div class="chips" id="vchips"></div>
+    <div class="vgrid" id="vgrid"></div>
+  </div></section>
+</main>
+
+<main id="bio" data-view="bio" hidden>
+  <section class="band ph"><div class="wrap">
+    <div class="kick">Bio</div><h1>Who's Jimmy?</h1>
+    <div class="bio-g" style="margin-top:24px"><img src="../assets/s/xmen2-trailer.jpg" alt="Jimmy in the makeup trailer on the X-Men 2 set"><div>
+<p>James Gawley, “Jimmy Claws” to friends and family, earned the nickname over a long career in film, on <i>I, Robot</i>, the <i>X-Men</i> films and <i>Pacific Rim</i>.</p>
+<p>He took apart every toy he owned by the age of four. At eight he built his first go-kart, on his own, and from 1966 to 1986 the family garage, known as “Jimmy's Shop”, turned out go-karts, mini-bikes, motorcycles and nitrous kits.</p>
+<p>Machine shop and drafting classes came next, then a prototype shop after graduating in 1974, where he learned precision machining, plastics and moulding. Those skills took him into film.</p>
+<p>On Oliver Stone's <i>JFK</i> (1991), working under Gord Smith of FXSMITH, he designed an air-powered, electrically triggered rig built into a rubber appliance, fired fourteen times over two weeks in Dealey Plaza. For the first <i>X-Men</i>, his shop designed and moulded more than 2,000 Wolverine claws.</p>
+<p>After more than three dozen films, ending with six months on Guillermo del Toro's <i>Frankenstein</i>, Jimmy is now semi-retired and teaching: free lessons on electricity on YouTube, and lessons on building animatronics for Patreon members.</p>
+      <p style="font-size:14px;opacity:.7">Condensed from Jimmy's bio on the current site.</p>
+      <a class="btn" href="#film">See all the film credits</a>
+    </div></div>
+    <h2 style="margin-top:48px">From the set</h2>
+    <p>Photos from Jimmy's own collection. Tap one to see it full size.</p>
+    <div class="bts" data-max="12"></div>
+  </div></section>
+</main>
+
+<main id="shop" data-view="shop" hidden>
+  <section class="band ph"><div class="wrap">
+    <div class="kick">Shop</div><h1>From the shop</h1>
+    <p style="max-width:40em">Sample text for the demo: the real shop would list each piece with photos, prices and a way to ask about it.</p>
+    <div class="shop-g" style="margin-top:24px">
+<article><img src="../assets/s/clock.jpg" alt=""><h3>Artisan clocks</h3><p>Handmade clocks built in Jimmy's shop, from the parts up.</p><small>Price and details: ask Jimmy</small></article>
+<article><img src="../assets/s/jimmy-claws.jpg" alt=""><h3>Movie memorabilia</h3><p>Claws, props and keepsakes from the film sets.</p><small>Price and details: ask Jimmy</small></article>
+<article><img src="../assets/s/truck.jpg" alt=""><h3>The set truck</h3><p>The Magic in Motion truck: animatronics and mechanical gizmology on wheels.</p><small>Price and details: ask Jimmy</small></article>
+<article><img src="../assets/s/machinery.jpg" alt=""><h3>Machinery &amp; cool stuff</h3><p>Cars, machines and other builds from the shop.</p><small>Price and details: ask Jimmy</small></article>
+    </div>
+  </div></section>
+</main>
+
+<main id="film" data-view="film" hidden>
+  <section class="band ph"><div class="wrap">
+    <div class="kick">The history</div>
+    <h1>Film &amp; television</h1>
+    <p class="lead">Every credit since 1990, across special effects, makeup effects and the art department.</p>
+    <div class="chips" id="chips"></div>
+    <div class="count" id="count"></div>
+    <ul class="roll" id="roll"></ul>
+    <h2 style="margin-top:48px;text-transform:uppercase;font-size:clamp(34px,4.6vw,54px)">From the set</h2>
+    <p><span class="nPhotos">88</span> photos from Jimmy's own collection. Tap one to see it full size, or tap a film for its details.</p>
+    <div class="bts" data-max="18"></div>
+  </div></section>
+</main>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <span>© James Gawley · whosjimmy.com</span>
+  <span>YouTube · Patreon · IMDb · Contact</span>
+</div></footer>
+
+<script src="../data.js"></script>
+<script>
+{
+  const $=s=>document.querySelector(s);
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'});
+  $('#nCred').textContent=FILMS.length;
+  document.querySelectorAll('.nAll').forEach(e=>e.textContent=FILMS.length);
+  for(const id of['ep','watchNew'])$('#'+id).href=VIDEOS[0].url;
+  $('#sub').href=LINKS.yt+'?sub_confirmation=1';$('#pat').href=LINKS.patreon;
+  const shorts=VIDEOS.filter(v=>v.k==='short'),eps=VIDEOS.filter(v=>/^EP\d/.test(v.t));
+  $('#shorts').innerHTML=shorts.map(v=>`<a class="sh" href="${esc(v.url)}"><img src="${esc(v.img)}" alt="" loading="lazy"><span>${esc(v.t)}</span></a>`).join('');
+  const sh=$('#shorts'),step=d=>sh.scrollBy({left:d*sh.clientWidth*.8,behavior:'smooth'});
+  $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+  sh.tabIndex=0;sh.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+  $('#eps').innerHTML=eps.map(v=>{const m=v.t.match(/^EP(\d+):\s*(.*)$/);return `<a href="${esc(v.url)}"><img src="${esc(v.img)}" alt="" loading="lazy"><b>Episode ${esc(m[1])}</b><span>${esc(m[2])}</span></a>`}).join('');
+  const picks=['Frankenstein','X-Men','I, Robot','Pacific Rim','JFK','Nightmare Alley'];
+  $('#wall').innerHTML=picks.map(n=>FILMS.find(f=>f.t===n)).filter(Boolean).map(f=>`<a href="${esc(f.imdb||'#film')}" title="${esc(f.t)} (${esc(f.y)})"><img src="${esc(f.p)}" alt="${esc(f.t)}" loading="lazy"></a>`).join('');
+  // videos page
+  const vk=[['All',()=>true],['Electricity series',v=>/^EP\d/.test(v.t)],['Stories from the set',v=>v.k==='short']];let vc=0;
+  const drawV=()=>{
+    $('#vchips').innerHTML=vk.map((k,i)=>`<button type="button" aria-pressed="${i===vc}" data-i="${i}">${esc(k[0])}</button>`).join('');
+    $('#vgrid').innerHTML=[...VIDEOS].sort((x,y)=>y.date.localeCompare(x.date)).filter(vk[vc][1]).map(v=>`<a href="${esc(v.url)}"><div class="th ${v.k==='short'?'s':''}"><img src="${esc(v.img)}" alt="" loading="lazy"><i>${v.k==='short'?'Short':'Video'}</i></div><b>${esc(v.t)}</b><small>${esc(fmt(v.date))}</small></a>`).join('');
+  };
+  $('#vchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){vc=+b.dataset.i;drawV();}});drawV();
+  // film page
+  const deps=['All',...new Set(FILMS.map(f=>f.d))];let cur='All';
+  const drawF=()=>{
+    $('#chips').innerHTML=deps.map(d=>`<button type="button" aria-pressed="${d===cur}" data-d="${esc(d)}">${esc(d)}</button>`).join('');
+    const list=FILMS.filter(f=>cur==='All'||f.d===cur);
+    $('#count').textContent=list.length+' credits';
+    $('#roll').innerHTML=list.map(f=>`<li><img src="${esc(f.p)}" alt="" loading="lazy"><span class="y">${esc(f.y)}</span><a href="${esc(f.imdb||'#film')}"><span class="n">${esc(f.t)}</span></a><span class="r">${esc(f.r)}</span></li>`).join('');
+  };
+  $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.d;drawF();}});drawF();
+  const views=['home','videos','film','bio','shop'];
+  const route=()=>{
+    const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+    views.forEach(x=>$('#'+x).hidden=x!==v);
+    document.querySelectorAll('nav [data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+    const t=!views.includes(location.hash.slice(1))&&location.hash.length>1&&document.getElementById(location.hash.slice(1));
+    t?t.scrollIntoView():scrollTo(0,0);
+  };
+  addEventListener('hashchange',route);route();
+}
+</script>
+<script src="../player.js" data-accent="#e0261e" data-font='Inter, system-ui, sans-serif'></script>
+</body>
+</html>

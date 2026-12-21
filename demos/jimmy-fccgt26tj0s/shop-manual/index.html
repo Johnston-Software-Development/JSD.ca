@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whosjimmy mock: Shop manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--zone:light-dark(#eef2ff,#121a33);--ink:light-dark(#0b0d12,#e9ecf5);--dim:light-dark(#4a5064,#a5adc6);--co:#1240e0;--co2:light-dark(#1240e0,#7d9bff);--grid:light-dark(rgba(18,64,224,.08),rgba(125,155,255,.08));--line:light-dark(#0b0d12,#3a4566)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;font-weight:700;line-height:1.05;margin:0}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.mock{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:6px 16px}
+nav{position:sticky;top:0;z-index:5;background:var(--co);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+.logo{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:21px;text-decoration:none;white-space:nowrap}
+.logo small{font-weight:500;opacity:.75;font-size:14px;margin-left:8px}
+nav ul{display:flex;gap:2px 22px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap;justify-content:flex-end}
+nav ul a{text-decoration:none;font-size:15px;font-weight:500;padding:8px 0;display:inline-block;opacity:.85}
+nav ul a.on,nav ul a:hover{opacity:1;box-shadow:inset 0 -2px #fff}
+nav .sub{background:#fff;color:var(--co);opacity:1;padding:8px 14px;font-weight:700}
+nav .sub:hover{box-shadow:none}
+.player{display:block;position:relative;background:#000}
+.player img{aspect-ratio:16/9;object-fit:cover}
+.play{position:absolute;inset:0;margin:auto;width:78px;height:78px;border-radius:50%;background:var(--co);border:3px solid #fff;display:grid;place-items:center}
+.play::after{content:"";border-left:22px solid #fff;border-block:14px solid transparent;margin-left:6px}
+.hist .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.vl{max-width:900px}.vl img.s{object-fit:contain;background:#000}
+.hero{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border-bottom:2px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,5.5vw,68px)}
+.hero p{font-size:18px;color:var(--dim);max-width:32em;margin:18px 0 24px}
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--line);margin-bottom:26px}
+.spec div{padding:12px 14px;border-right:1px solid var(--line)}
+.spec div:last-child{border:0}
+.spec b{display:block;font:700 30px/1.1 "Space Grotesk",sans-serif;color:var(--co2)}
+.spec span{font-size:13px;color:var(--dim)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;text-decoration:none;font-weight:600;font-size:15px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn.c{background:var(--co);border-color:var(--co);color:#fff}
+.btn:focus-visible,nav a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--co2);outline-offset:2px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.fig{position:relative;border:2px solid var(--line);background:#ddd}
+.fig:not(.player) img{width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:50% 40%}
+.call{position:absolute;display:flex;align-items:center;gap:0;font:600 13px/1.2 "Space Grotesk",sans-serif;color:#0b0d12}
+.call i{width:12px;height:12px;border-radius:50%;border:3px solid var(--co);background:#fff;flex:none}
+.call em{font-style:normal;background:#fff;border:2px solid #0b0d12;padding:4px 8px;white-space:nowrap}
+.call s{width:clamp(20px,4vw,56px);height:2px;background:#0b0d12;flex:none}
+.figcap{display:flex;justify-content:space-between;gap:10px;border:2px solid var(--line);border-top:0;padding:8px 12px;font-size:13px;color:var(--dim)}
+.strip{background:var(--co);color:#fff;padding:10px max(5vw,16px);font:600 15px "Space Grotesk",sans-serif}
+.strip .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h2{font-size:clamp(32px,4vw,48px)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.idx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--line);border-left:2px solid var(--line)}
+.idx a{display:grid;grid-template-rows:auto 1fr;text-decoration:none;border-right:2px solid var(--line);border-bottom:2px solid var(--line);background:var(--bg)}
+.idx a:hover{background:var(--zone)}
+.idx img{aspect-ratio:16/10;object-fit:cover;width:100%;border-bottom:2px solid var(--line)}
+.idx div{padding:14px 16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}
+.idx h3{font-size:22px}
+.idx b{font:700 22px "Space Grotesk",sans-serif;color:var(--co2)}
+.idx p{grid-column:1/-1;margin:0;color:var(--dim);font-size:15px}
+.course{background:var(--zone)}
+.course .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px)}
+.les{list-style:none;margin:0;padding:0;border-top:2px solid var(--line)}
+.les li a{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.les img{width:132px;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line)}
+.les b{display:block;font:700 13px "Space Grotesk",sans-serif;color:var(--co2)}
+.les span{font-weight:600}
+.les time{font-size:13px;color:var(--dim);white-space:nowrap}
+.next{border:2px dashed var(--co2);padding:14px 16px;margin-top:18px;font-size:15px;color:var(--dim)}
+.next b{color:var(--ink)}
+.notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.notes a{text-decoration:none;border:2px solid var(--line)}
+.notes img{aspect-ratio:3/4;object-fit:cover;width:100%;border-bottom:2px solid var(--line)}
+.notes span{display:block;padding:10px 12px;font-weight:600;font-size:15px;line-height:1.35}
+footer{border-top:2px solid var(--line);font-size:14px;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* film view */
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.tools label{display:grid;gap:4px;font-size:13px;color:var(--dim)}
+input,select{font:16px Inter,sans-serif;min-height:46px;padding:0 12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:0}
+input{width:min(320px,80vw)}
+.tl{display:grid;grid-template-columns:repeat(36,minmax(0,1fr));align-items:end;gap:2px;height:110px;border-bottom:2px solid var(--line);margin-top:10px}
+.tl i{background:var(--co2);display:block}
+.tl i.z{background:var(--grid)}
+.tlx{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin:6px 0 26px}
+.tbl{overflow-x:auto;border:2px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{background:var(--zone);font:600 14px "Space Grotesk",sans-serif;position:sticky;top:0}
+td img{width:40px;aspect-ratio:2/3;object-fit:cover}
+td.t a{font-weight:600;text-decoration:none}
+td.t a:hover{color:var(--co2);text-decoration:underline}
+td.y{font:600 15px "Space Grotesk",sans-serif;white-space:nowrap}
+.count{font-size:14px;color:var(--dim);margin-bottom:8px}
+.bio-g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.bio-g img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.bio-g p{font-size:17px;max-width:40em}
+.shop-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.shop-g article img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.shop-g h3{margin:12px 0 4px;font-size:24px}
+.shop-g p{margin:0 0 6px}
+.shop-g small{opacity:.75}
+.bts{margin-top:18px}
+@media(max-width:800px){.bio-g{grid-template-columns:minmax(0,1fr)}.bio-g img{max-width:340px}}
+[hidden]{display:none!important}
+@media(max-width:900px){.hist .wrap,.hero .wrap,.course .wrap{grid-template-columns:minmax(0,1fr)}.idx{grid-template-columns:repeat(2,minmax(0,1fr))}.notes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){nav ul li:not(:last-child){display:none}.idx{grid-template-columns:minmax(0,1fr)}.les li a{grid-template-columns:96px minmax(0,1fr)}.les img{width:96px}.les time{display:none}.call em{font-size:12px}td.d,th.d{display:none}}
+</style>
+</head>
+<body>
+<div class="mock">Design mock: “shop manual” direction for whosjimmy.com. Not the live site. <a href="../" style="color:inherit">See all three directions</a></div>
+<nav><div class="wrap">
+  <a class="logo" href="#home">whosjimmy<small>James Gawley</small></a>
+  <ul>
+    <li><a href="#home" data-v="home">Home</a></li>
+    <li><a href="#videos" data-v="videos">Videos</a></li>
+    <li><a href="#patreon">Patreon</a></li>
+    <li><a href="#film" data-v="film">Film &amp; TV</a></li>
+    <li><a href="#bio" data-v="bio">Bio</a></li>
+    <li><a href="#shop" data-v="shop">Shop</a></li>
+    <li><a class="sub" id="sub" href="#">Subscribe</a></li>
+  </ul>
+</div></nav>
+
+<main id="home" data-view="home">
+  <section class="hero band"><div class="wrap">
+    <div>
+      <h1>Jimmy's workshop, now on YouTube.</h1>
+      <p>James “Jimmy Claws” Gawley spent 35 years building the mechanisms behind movie effects. On his channel, Jimmy's Lampegoid, he teaches what he learned: free lessons on electricity, and the stories behind the props.</p>
+      <div class="spec">
+        <div><b>EP21</b><span>Latest lesson</span></div>
+        <div><b>Free</b><span>On YouTube</span></div>
+        <div><b>Members</b><span>Full videos on Patreon</span></div>
+      </div>
+      <div class="btns"><a class="btn c" id="watchNew" href="#">▶ Watch the latest lesson</a><a class="btn" href="#videos">All videos</a></div>
+    </div>
+    <div>
+      <a class="fig player" id="ep" href="#">
+        <img src="../assets/v/LTlnHUKRVL8.jpg" alt="Episode 21 thumbnail: Pushing the limits">
+        <span class="play"></span>
+      </a>
+      <div class="figcap"><span>Fig. 1: EP21, I pushed this relay to its limits</span><span>Basics of electricity</span></div>
+    </div>
+  </div></section>
+
+  <section class="band course" id="course"><div class="wrap">
+    <div>
+      <h2>Course: the basics of electricity</h2>
+      <p style="color:var(--dim)">Free, progressive lessons with safe, low-voltage gear and batteries, building up from first principles to real circuits. Useful for animatronics, off-grid setups, cars, motorcycles and boats.</p>
+      <div class="btns"><a class="btn c" href="#videos">Every episode</a></div>
+      <div class="next" id="patreon"><b>Beyond electricity:</b> member lessons on Patreon cover building animatronic mechanisms with pneumatics, servos, cable controls and eye mechanisms. <a id="pat" href="#">Join on Patreon</a></div>
+    </div>
+    <ul class="les" id="les"></ul>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <div class="head"><h2>Notes from the set</h2><a class="btn" href="#videos">All Shorts</a></div>
+    <div class="notes" id="notes"></div>
+  </div></section>
+
+  <section class="band hist"><div class="wrap">
+    <div>
+      <div class="fig">
+        <img src="../assets/s/claws-table.jpg" alt="Jimmy's X-Men claws and set memorabilia laid out on a table">
+        <div class="call" style="left:52%;top:18%"><i></i><s></s><em>Wolverine claw on a cast hand</em></div>
+        <div class="call" style="left:4%;top:43%"><em>X-Men 2 wrap party pass</em><s></s><i></i></div>
+        <div class="call" style="left:10%;top:82%"><em>Claw signed “X-Men 1, Jimmy Claws”</em><s></s><i></i></div>
+      </div>
+      <div class="figcap"><span>Fig. 2: Claws and keepsakes from the X-Men films</span><span>Jimmy's collection</span></div>
+    </div>
+    <div>
+      <h2>Where the lessons come from</h2>
+      <p style="color:var(--dim);font-size:18px">Before the channel: a rigged head appliance for <i>JFK</i>, more than 2,000 Wolverine claws for <i>X-Men</i>, effects machining for <i>I, Robot</i> and <i>Pacific Rim</i>, and six months on del Toro's <i>Frankenstein</i>.</p>
+      <div class="spec">
+        <div><b id="nCred">48</b><span>Film and TV credits</span></div>
+        <div><b>35 yrs</b><span>On film sets</span></div>
+        <div><b>2,000+</b><span>Claws for X-Men</span></div>
+      </div>
+      <a class="btn c" href="#film">Film &amp; TV credits</a>
+    </div>
+  </div></section>
+
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <div class="head"><h2>More from the shop</h2><span style="color:var(--dim)">Everything else from the current site, sorted.</span></div>
+    <div class="idx">
+      <a href="#shop"><img src="../assets/s/truck.jpg" alt=""><div><h3>The set truck</h3><p>The Magic in Motion truck: animatronics and mechanical gizmology on wheels.</p></div></a>
+      <a href="#shop"><img src="../assets/s/machinery.jpg" alt=""><div><h3>Machinery &amp; cool stuff</h3><p>Cars, machines and other builds from Jimmy's shop.</p></div></a>
+      <a href="#shop"><img src="../assets/s/jimmy-claws.jpg" alt=""><div><h3>For sale</h3><p>Artisan clocks, movie memorabilia and other stuff from the shop.</p></div></a>
+    </div>
+  </div></section>
+</main>
+
+<main id="videos" data-view="videos" hidden>
+  <section class="band"><div class="wrap">
+    <h1 style="font-size:clamp(40px,6vw,72px)">Videos</h1>
+    <p style="color:var(--dim);max-width:40em">Everything from Jimmy's Lampegoid, newest first. New videos show up here as soon as they go live on YouTube.</p>
+    <div class="tools"><label for="vt">Show<select id="vt"><option>All videos</option><option>Electricity series</option><option>Stories from the set</option></select></label></div>
+    <ul class="les vl" id="vl"></ul>
+  </div></section>
+</main>
+
+<main id="bio" data-view="bio" hidden>
+  <section class="band"><div class="wrap">
+    <h1 style="font-size:clamp(40px,6vw,72px)">Who's Jimmy?</h1>
+    <div class="bio-g" style="margin-top:24px"><img src="../assets/s/xmen2-trailer.jpg" alt="Jimmy in the makeup trailer on the X-Men 2 set"><div>
+<p>James Gawley, “Jimmy Claws” to friends and family, earned the nickname over a long career in film, on <i>I, Robot</i>, the <i>X-Men</i> films and <i>Pacific Rim</i>.</p>
+<p>He took apart every toy he owned by the age of four. At eight he built his first go-kart, on his own, and from 1966 to 1986 the family garage, known as “Jimmy's Shop”, turned out go-karts, mini-bikes, motorcycles and nitrous kits.</p>
+<p>Machine shop and drafting classes came next, then a prototype shop after graduating in 1974, where he learned precision machining, plastics and moulding. Those skills took him into film.</p>
+<p>On Oliver Stone's <i>JFK</i> (1991), working under Gord Smith of FXSMITH, he designed an air-powered, electrically triggered rig built into a rubber appliance, fired fourteen times over two weeks in Dealey Plaza. For the first <i>X-Men</i>, his shop designed and moulded more than 2,000 Wolverine claws.</p>
+<p>After more than three dozen films, ending with six months on Guillermo del Toro's <i>Frankenstein</i>, Jimmy is now semi-retired and teaching: free lessons on electricity on YouTube, and lessons on building animatronics for Patreon members.</p>
+      <p style="font-size:14px;opacity:.7">Condensed from Jimmy's bio on the current site.</p>
+      <a class="btn" href="#film">See all the film credits</a>
+    </div></div>
+    <h2 style="margin-top:48px">From the set</h2>
+    <p>Photos from Jimmy's own collection. Tap one to see it full size.</p>
+    <div class="bts" data-max="12"></div>
+  </div></section>
+</main>
+
+<main id="shop" data-view="shop" hidden>
+  <section class="band"><div class="wrap">
+    <h1 style="font-size:clamp(40px,6vw,72px)">From the shop</h1>
+    <p style="max-width:40em">Sample text for the demo: the real shop would list each piece with photos, prices and a way to ask about it.</p>
+    <div class="shop-g" style="margin-top:24px">
+<article><img src="../assets/s/clock.jpg" alt=""><h3>Artisan clocks</h3><p>Handmade clocks built in Jimmy's shop, from the parts up.</p><small>Price and details: ask Jimmy</small></article>
+<article><img src="../assets/s/jimmy-claws.jpg" alt=""><h3>Movie memorabilia</h3><p>Claws, props and keepsakes from the film sets.</p><small>Price and details: ask Jimmy</small></article>
+<article><img src="../assets/s/truck.jpg" alt=""><h3>The set truck</h3><p>The Magic in Motion truck: animatronics and mechanical gizmology on wheels.</p><small>Price and details: ask Jimmy</small></article>
+<article><img src="../assets/s/machinery.jpg" alt=""><h3>Machinery &amp; cool stuff</h3><p>Cars, machines and other builds from the shop.</p><small>Price and details: ask Jimmy</small></article>
+    </div>
+  </div></section>
+</main>
+
+<main id="film" data-view="film" hidden>
+  <section class="band"><div class="wrap">
+    <h1 style="font-size:clamp(40px,6vw,72px)">Film &amp; TV credits</h1>
+    <p style="color:var(--dim);max-width:40em">Credits by year, 1990 to 2025. Search by title or filter by department.</p>
+    <div class="tl" id="tl" aria-label="Credits per year chart"></div>
+    <div class="tlx"><span>1990</span><span>2000</span><span>2010</span><span>2025</span></div>
+    <div class="tools">
+      <label for="q">Search<input id="q" type="search" placeholder="Title or role"></label>
+      <label for="dep">Department<select id="dep"></select></label>
+    </div>
+    <div class="count" id="count"></div>
+    <div style="margin-bottom:36px">    <h2 style="font-size:32px">From the set</h2>
+    <p><span class="nPhotos">88</span> photos from Jimmy's own collection. Tap one to see it full size, or tap a film for its details.</p>
+    <div class="bts" data-max="18"></div>
+</div>
+    <div class="tbl"><table><thead><tr><th></th><th>Year</th><th>Title</th><th class="d">Department</th><th>Role</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </div></section>
+</main>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">
+  <span>© James Gawley · whosjimmy.com</span>
+  <span>YouTube · Patreon · IMDb · Contact</span>
+</div></footer>
+
+<script src="../data.js"></script>
+<script>
+{
+  const $=s=>document.querySelector(s);
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  $('#nCred').textContent=FILMS.length;
+  for(const id of['ep','watchNew'])$('#'+id).href=VIDEOS[0].url;
+  document.querySelectorAll('.nAll').forEach(e=>e.textContent=FILMS.length);
+  const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'});
+  $('#les').innerHTML=VIDEOS.filter(v=>/^EP\d/.test(v.t)).map(v=>{const m=v.t.match(/^EP(\d+):\s*(.*)$/);return `<li><a href="${esc(v.url)}"><img src="${esc(v.img)}" alt="" loading="lazy"><div><b>Episode ${esc(m[1])}</b><span>${esc(m[2])}</span></div><time>${esc(fmt(v.date))}</time></a></li>`}).join('');
+  $('#notes').innerHTML=VIDEOS.filter(v=>v.k==='short').slice(0,8).map(v=>`<a href="${esc(v.url)}"><img src="${esc(v.img)}" alt="" loading="lazy"><span>${esc(v.t)}</span></a>`).join('');
+  $('#sub').href=LINKS.yt+'?sub_confirmation=1';$('#pat').href=LINKS.patreon;
+  // timeline: credits per year 1990-2025 (a credit spanning years counts in its last year)
+  const yrs=Array.from({length:36},(_,i)=>1990+i),cnt=yrs.map(y=>FILMS.filter(f=>f.yr===y).length),mx=Math.max(...cnt);
+  $('#tl').innerHTML=yrs.map((y,i)=>`<i class="${cnt[i]?'':'z'}" style="height:${cnt[i]?cnt[i]/mx*100:3}%" title="${y}: ${cnt[i]}"></i>`).join('');
+  const deps=['All departments',...new Set(FILMS.map(f=>f.d))];
+  $('#dep').innerHTML=deps.map(d=>`<option>${esc(d)}</option>`).join('');
+  const draw=()=>{
+    const q=$('#q').value.trim().toLowerCase(),d=$('#dep').value;
+    const list=FILMS.filter(f=>(d===deps[0]||f.d===d)&&(!q||(f.t+' '+f.r).toLowerCase().includes(q)));
+    $('#count').textContent=list.length+' of '+FILMS.length+' credits';
+    $('#rows').innerHTML=list.map(f=>`<tr><td><img src="${esc(f.p)}" alt="" loading="lazy"></td><td class="y">${esc(f.y)}</td><td class="t"><a href="${esc(f.imdb||'#film')}">${esc(f.t)}</a></td><td class="d">${esc(f.d)}</td><td>${esc(f.r)}</td></tr>`).join('');
+  };
+  $('#q').addEventListener('input',draw);$('#dep').addEventListener('change',draw);draw();
+  const vf=[()=>true,v=>/^EP\d/.test(v.t),v=>v.k==='short'];
+  const drawV=()=>{$('#vl').innerHTML=[...VIDEOS].sort((x,y)=>y.date.localeCompare(x.date)).filter(vf[$('#vt').selectedIndex]).map(v=>`<li><a href="${esc(v.url)}"><img class="${v.k==='short'?'s':''}" src="${esc(v.img)}" alt="" loading="lazy"><div><b>${v.k==='short'?'Short':'Video'}</b><span>${esc(v.t)}</span></div><time>${esc(fmt(v.date))}</time></a></li>`).join('')};
+  $('#vt').addEventListener('change',drawV);drawV();
+  const views=['home','videos','film','bio','shop'];
+  const route=()=>{
+    const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+    views.forEach(x=>$('#'+x).hidden=x!==v);
+    document.querySelectorAll('nav [data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+    const t=!views.includes(location.hash.slice(1))&&location.hash.length>1&&document.getElementById(location.hash.slice(1));
+    t?t.scrollIntoView():scrollTo(0,0);
+  };
+  addEventListener('hashchange',route);route();
+}
+</script>
+<script src="../player.js" data-accent="#1240e0" data-font='Inter, system-ui, sans-serif'></script>
+</body>
+</html>
